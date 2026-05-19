@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prototipo - Encuesta de Habitos Saludables</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Inicio">
+          <span class="brand-mark" aria-hidden="true">WM</span>
+          <span class="brand-text">Encuesta - Habitos</span>
+        </a>
+
+        <nav class="nav">
+          <a class="nav-link" href="index.html">Jugadores</a>
+          <a class="nav-link is-active" href="encuesta.html">Encuesta</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Encuesta de habitos saludables</h1>
+          <p>
+            Cada respuesta se guarda en este navegador (localStorage) y actualiza las estadisticas al instante.
+          </p>
+        </div>
+        <div class="hero-panel" role="region" aria-label="Acciones">
+          <div class="controls">
+            <div class="field">
+              <span class="label">Respuestas acumuladas</span>
+              <div class="input like" id="totalResponses">0</div>
+            </div>
+            <button id="resetSurveyBtn" class="btn danger" type="button">Borrar estadisticas</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section grid-2">
+        <div class="panel">
+          <h2>Completar encuesta</h2>
+
+          <form id="surveyForm" class="form" novalidate>
+            <label class="field">
+              <span class="label">Edad</span>
+              <input id="q_age" class="input" type="number" min="10" max="99" placeholder="Ej: 17" required />
+              <span class="hint">Solo para agrupar (no se guarda tu identidad).</span>
+            </label>
+
+            <label class="field">
+              <span class="label">Agua por dia</span>
+              <select id="q_water" class="select" required>
+                <option value="" selected disabled>Selecciona una opcion</option>
+                <option value="0-1">0 a 1 vasos</option>
+                <option value="2-4">2 a 4 vasos</option>
+                <option value="5-7">5 a 7 vasos</option>
+                <option value="8+">8 o mas vasos</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">Frutas y verduras</span>
+              <select id="q_fv" class="select" required>
+                <option value="" selected disabled>Selecciona una opcion</option>
+                <option value="0">0 porciones</option>
+                <option value="1-2">1 a 2 porciones</option>
+                <option value="3-4">3 a 4 porciones</option>
+                <option value="5+">5 o mas porciones</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">Actividad fisica (semanal)</span>
+              <select id="q_activity" class="select" required>
+                <option value="" selected disabled>Selecciona una opcion</option>
+                <option value="0">0 dias</option>
+                <option value="1-2">1 a 2 dias</option>
+                <option value="3-4">3 a 4 dias</option>
+                <option value="5+">5 o mas dias</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">Horas de sueno</span>
+              <select id="q_sleep" class="select" required>
+                <option value="" selected disabled>Selecciona una opcion</option>
+                <option value="<6">Menos de 6</option>
+                <option value="6-7">6 a 7</option>
+                <option value="8-9">8 a 9</option>
+                <option value="10+">10 o mas</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">Fumas?</span>
+              <select id="q_smoke" class="select" required>
+                <option value="" selected disabled>Selecciona una opcion</option>
+                <option value="no">No</option>
+                <option value="sometimes">A veces</option>
+                <option value="yes">Si</option>
+              </select>
+            </label>
+
+            <div class="actions">
+              <button class="btn primary" type="submit">Enviar respuesta</button>
+              <div id="formMsg" class="msg" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Estadisticas en vivo</h2>
+          <div class="stats" id="statsRoot"></div>
+          <div class="note">
+            Tip: en una feria, podes abrir esta pagina en varias maquinas y comparar resultados por equipo.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Datos guardados localmente en este navegador</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <a class="footer-link" href="index.html">Volver a jugadores</a>
+      </div>
+    </footer>
+
+    <script src="js/survey.js"></script>
+  </body>
+</html>

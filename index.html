@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prototipo - Jugadores del Mundial</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Inicio">
+          <span class="brand-mark" aria-hidden="true">WM</span>
+          <span class="brand-text">Mundial - Jugadores</span>
+        </a>
+
+        <nav class="nav">
+          <a class="nav-link is-active" href="index.html">Jugadores</a>
+          <a class="nav-link" href="encuesta.html">Encuesta</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Tarjetas dinamicas de jugadores</h1>
+          <p>
+            Filtra por seleccion, busca por nombre y ordena. Los datos son de ejemplo para el prototipo.
+          </p>
+        </div>
+        <div class="hero-panel" role="region" aria-label="Controles">
+          <div class="controls">
+            <label class="field">
+              <span class="label">Buscar</span>
+              <input id="searchInput" class="input" type="search" placeholder="Ej: Messi" autocomplete="off" />
+            </label>
+
+            <label class="field">
+              <span class="label">Seleccion</span>
+              <select id="teamSelect" class="select"></select>
+            </label>
+
+            <label class="field">
+              <span class="label">Ordenar</span>
+              <select id="sortSelect" class="select">
+                <option value="name_asc">Nombre (A-Z)</option>
+                <option value="age_asc">Edad (menor a mayor)</option>
+                <option value="age_desc">Edad (mayor a menor)</option>
+                <option value="goals_desc">Goles (mayor a menor)</option>
+              </select>
+            </label>
+
+            <button id="resetBtn" class="btn" type="button">Reiniciar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Jugadores</h2>
+          <div class="meta">
+            <span id="resultsMeta" class="pill">0 resultados</span>
+          </div>
+        </div>
+        <div id="cards" class="cards" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Prototipo HTML/CSS/JS - sin backend</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <a class="footer-link" href="encuesta.html">Ir a encuesta</a>
+      </div>
+    </footer>
+
+    <script src="js/players.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
